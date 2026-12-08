@@ -9,6 +9,7 @@ public class UnihanReadingsCodec extends AbstractUnihanCodec {
 			Arrays.asList(
 				"kCantonese",         //
 				"kDefinition",        //
+				"kFanqie",            // added in Unicode 16.0
 				"kHangul",            // added in Unicode 5.0
 				"kHanyuPinlu",        //
 				"kHanyuPinyin",       // added in Unicode 5.2
@@ -21,7 +22,8 @@ public class UnihanReadingsCodec extends AbstractUnihanCodec {
 				"kTang",              //
 				"kTGHZ2013",          // added in Unicode 13.0
 				"kVietnamese",        //
-				"kXHC1983"            // added in Unicode 5.1
+				"kXHC1983",           // added in Unicode 5.1
+				"kZhuang"             // added in Unicode 16.0
 			)
 		);
 	}

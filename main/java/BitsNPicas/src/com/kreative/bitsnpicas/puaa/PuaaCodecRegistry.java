@@ -16,6 +16,7 @@ public class PuaaCodecRegistry {
 		addCodec(new BidiBracketsCodec());
 		addCodec(new BidiMirroringCodec());
 		addCodec(new BlocksCodec());
+		addCodec(new CaseFoldingCodec());
 		addCodec(new CompositionExclusionsCodec());
 		addCodec(new DerivedAgeCodec());
 		addCodec(new EastAsianWidthCodec());

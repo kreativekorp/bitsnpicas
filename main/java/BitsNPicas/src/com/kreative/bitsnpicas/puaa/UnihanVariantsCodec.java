@@ -7,6 +7,8 @@ public class UnihanVariantsCodec extends AbstractUnihanCodec {
 		super(
 			"Unihan_Variants.txt",
 			Arrays.asList(
+				"kJapaneseNewVariant",         // added in Unicode 18.0
+				"kJapaneseOldVariant",         // added in Unicode 18.0
 				"kSemanticVariant",            //
 				"kSimplifiedVariant",          //
 				"kSpecializedSemanticVariant", //

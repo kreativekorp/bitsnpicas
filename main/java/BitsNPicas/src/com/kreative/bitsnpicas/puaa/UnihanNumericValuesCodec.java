@@ -10,6 +10,7 @@ public class UnihanNumericValuesCodec extends AbstractUnihanCodec {
 				"kAccountingNumeric", //
 				"kOtherNumeric",      //
 				"kPrimaryNumeric",    //
+				"kTayNumeric",        // added in Unicode 17.0
 				"kVietnameseNumeric", // added in Unicode 15.1
 				"kZhuangNumeric"      // added in Unicode 15.1
 			)
