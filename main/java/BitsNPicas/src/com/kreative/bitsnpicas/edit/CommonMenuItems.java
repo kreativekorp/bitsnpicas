@@ -29,10 +29,11 @@ public class CommonMenuItems extends JMenuBar {
 		IS_MAC_OS = isMacOS;
 	}
 	
-	public CommonMenuItems(final Window window) {
+	public CommonMenuItems(final Window window) { this(window, false); }
+	public CommonMenuItems(final Window window, final boolean closeOnNewOrOpen) {
 		JMenu fileMenu = new JMenu("File");
-		fileMenu.add(new NewMenu());
-		fileMenu.add(new OpenMenuItem());
+		fileMenu.add(new NewMenu(closeOnNewOrOpen ? window : null));
+		fileMenu.add(new OpenMenuItem(closeOnNewOrOpen ? window : null));
 		if (window != null) {
 			fileMenu.add(new CloseMenuItem(window));
 		}
@@ -51,23 +52,27 @@ public class CommonMenuItems extends JMenuBar {
 	
 	public static class NewMenu extends JMenu {
 		private static final long serialVersionUID = 1L;
-		public NewMenu() {
+		public NewMenu() { this(null); }
+		public NewMenu(final Window previousWindow) {
 			super("New");
-			add(new NewBitmapFontMenuItem());
-			// add(new NewVectorFontMenuItem());
-			add(new NewFontSuitcaseMenuItem());
-			add(new NewGEOSFontMenuItem());
+			add(new NewBitmapFontMenuItem(previousWindow));
+			// add(new NewVectorFontMenuItem(previousWindow));
+			add(new NewFontSuitcaseMenuItem(previousWindow));
+			add(new NewGEOSFontMenuItem(previousWindow));
 		}
 	}
 	
 	public static class NewBitmapFontMenuItem extends JMenuItem {
 		private static final long serialVersionUID = 1L;
-		public NewBitmapFontMenuItem() {
+		public NewBitmapFontMenuItem() { this(null); }
+		public NewBitmapFontMenuItem(final Window previousWindow) {
 			super("New Bitmap Font...");
 			setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, SHORTCUT_KEY));
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					Main.newBitmapFont();
+					if (previousWindow == null) return;
+					closeWindow(previousWindow);
 				}
 			});
 		}
@@ -75,12 +80,15 @@ public class CommonMenuItems extends JMenuBar {
 	
 	public static class NewVectorFontMenuItem extends JMenuItem {
 		private static final long serialVersionUID = 1L;
-		public NewVectorFontMenuItem() {
+		public NewVectorFontMenuItem() { this(null); }
+		public NewVectorFontMenuItem(final Window previousWindow) {
 			super("New Vector Font...");
 			setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, SHORTCUT_KEY | KeyEvent.SHIFT_MASK));
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					Main.newVectorFont();
+					if (previousWindow == null) return;
+					closeWindow(previousWindow);
 				}
 			});
 		}
@@ -88,12 +96,18 @@ public class CommonMenuItems extends JMenuBar {
 	
 	public static class NewFontSuitcaseMenuItem extends JMenuItem {
 		private static final long serialVersionUID = 1L;
-		public NewFontSuitcaseMenuItem() {
+		public NewFontSuitcaseMenuItem() { this(null); }
+		public NewFontSuitcaseMenuItem(final Window previousWindow) {
 			super("New Font Suitcase");
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					try { MoverFrame.forNewFile().setVisible(true); }
-					catch (IOException ioe) { ioe.printStackTrace(); }
+					try {
+						MoverFrame.forNewFile().setVisible(true);
+						if (previousWindow == null) return;
+						closeWindow(previousWindow);
+					} catch (IOException ioe) {
+						ioe.printStackTrace();
+					}
 				}
 			});
 		}
@@ -101,11 +115,14 @@ public class CommonMenuItems extends JMenuBar {
 	
 	public static class NewGEOSFontMenuItem extends JMenuItem {
 		private static final long serialVersionUID = 1L;
-		public NewGEOSFontMenuItem() {
+		public NewGEOSFontMenuItem() { this(null); }
+		public NewGEOSFontMenuItem(final Window previousWindow) {
 			super("New GEOS Font");
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					GEOSMoverFrame.forNewFile().setVisible(true);
+					if (previousWindow == null) return;
+					closeWindow(previousWindow);
 				}
 			});
 		}
@@ -113,12 +130,15 @@ public class CommonMenuItems extends JMenuBar {
 	
 	public static class OpenMenuItem extends JMenuItem {
 		private static final long serialVersionUID = 1L;
-		public OpenMenuItem() {
+		public OpenMenuItem() { this(null); }
+		public OpenMenuItem(final Window previousWindow) {
 			super("Open...");
 			setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, SHORTCUT_KEY));
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					Main.openFonts();
+					if (Main.openFonts() == null) return;
+					if (previousWindow == null) return;
+					closeWindow(previousWindow);
 				}
 			});
 		}
@@ -131,7 +151,7 @@ public class CommonMenuItems extends JMenuBar {
 			setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_W, SHORTCUT_KEY));
 			addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					window.dispatchEvent(new WindowEvent(window, WindowEvent.WINDOW_CLOSING));
+					closeWindow(window);
 				}
 			});
 		}
@@ -186,7 +206,7 @@ public class CommonMenuItems extends JMenuBar {
 					System.gc();
 					for (Window window : Window.getWindows()) {
 						if (window.isVisible()) {
-							window.dispatchEvent(new WindowEvent(window, WindowEvent.WINDOW_CLOSING));
+							closeWindow(window);
 							if (window.isVisible()) return;
 						}
 					}
@@ -207,5 +227,9 @@ public class CommonMenuItems extends JMenuBar {
 				}
 			});
 		}
+	}
+	
+	private static void closeWindow(Window window) {
+		window.dispatchEvent(new WindowEvent(window, WindowEvent.WINDOW_CLOSING));
 	}
 }

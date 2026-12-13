@@ -35,7 +35,7 @@ public class NewBitmapFontFrame extends JFrame {
 		mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 		
 		setTitle("New Bitmap Font");
-		setJMenuBar(new CommonMenuItems(this));
+		setJMenuBar(new CommonMenuItems(this, true));
 		setContentPane(mainPanel);
 		SwingUtils.setDefaultButton(getRootPane(), okButton);
 		SwingUtils.setCancelButton(getRootPane(), cancelButton);
